@@ -162,7 +162,7 @@ export default function Navbar() {
           >
             {/* Brand */}
             <a
-              href="/"
+              href="/home"
               onClick={closeMenu}
               className="group flex min-w-0 items-center gap-3 justify-self-start"
             >
