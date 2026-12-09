@@ -75,9 +75,9 @@ ${message}
       <div className="relative mx-auto max-w-7xl px-5 py-8 sm:px-8 sm:py-10 lg:px-12 lg:py-14">
 
         {/* Heading */}
-        <div className="mb-14 max-w-3xl sm:mb-16">
+        <div className="mt-14 max-w-3xl sm:mb-16">
 
-          <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-[#f07836]/20 bg-[#f07836]/[0.07] px-4 py-2">
+          <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-[#f07836]/20 bg-[#f07836]/[0.07] px-4 py-2">
             <span className="h-1.5 w-1.5 rounded-full bg-[#f07836]" />
             <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-[#c65b25]">
               Get in touch
