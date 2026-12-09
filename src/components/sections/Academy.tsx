@@ -71,7 +71,7 @@ export default function Academy() {
   return (
     <section
       id="academy"
-      className="relative isolate overflow-hidden bg-[#f4f7f0] px-5 py-20 sm:px-8 sm:py-28 lg:px-12"
+      className="relative isolate overflow-hidden bg-[#f4f7f0] px-5 py-10 sm:px-8 sm:py-8 lg:px-12"
     >
       {/* Background decoration */}
       <div className="pointer-events-none absolute -right-40 top-0 -z-10 h-[500px] w-[500px] rounded-full bg-[#16805a]/[0.07] blur-[120px]" />
@@ -92,7 +92,7 @@ export default function Academy() {
               </p>
             </div>
 
-            <h2 className="max-w-[700px] text-[clamp(2.8rem,6vw,5.7rem)] font-semibold leading-[0.94] tracking-[-0.075em] text-[#193d2e]">
+            <h2 className="max-w-[700px] text-[clamp(2.8rem,6vw,5.7rem)] font-semibold leading-[0.94] text-[#193d2e]">
               What I built.
               <br />
               <span className="text-[#16805a]">What we became.</span>
@@ -132,7 +132,7 @@ export default function Academy() {
                 </div>
               </div>
 
-              <h3 className="max-w-[520px] text-[clamp(2rem,4vw,3.5rem)] font-semibold leading-[1.02] tracking-[-0.065em] text-[#193d2e]">
+              <h3 className="max-w-[520px] text-[clamp(2rem,4vw,3.5rem)] font-semibold leading-[1.02] text-[#193d2e]">
                 It started with a problem.
                 <span className="text-[#f07836]">
                   {" "}We built the solution.
@@ -204,7 +204,7 @@ export default function Academy() {
                 One academy. Many possibilities.
               </p>
 
-              <h3 className="max-w-[420px] text-[clamp(2rem,4vw,3.5rem)] font-semibold leading-[0.98] tracking-[-0.06em] text-white">
+              <h3 className="max-w-[420px] text-[clamp(2rem,4vw,3.5rem)] font-semibold leading-[0.98] text-white">
                 A place to learn.
                 <br />
                 A place to grow.
@@ -231,7 +231,7 @@ export default function Academy() {
               What matters most
             </p>
 
-            <h3 className="max-w-[390px] text-[clamp(1.8rem,3vw,2.7rem)] font-semibold leading-[1.02] tracking-[-0.06em] text-[#193d2e]">
+            <h3 className="max-w-[390px] text-[clamp(1.8rem,3vw,2.7rem)] font-semibold leading-[1.02] text-[#193d2e]">
               Good teaching isn&apos;t left to chance.
             </h3>
 
@@ -277,7 +277,7 @@ export default function Academy() {
                 Find your learning path
               </p>
 
-              <h3 className="text-[clamp(2.2rem,4vw,3.5rem)] font-semibold leading-none tracking-[-0.07em] text-[#193d2e]">
+              <h3 className="text-[clamp(2.2rem,4vw,3.5rem)] font-semibold leading-none text-[#193d2e]">
                 One roof. Every stage.
               </h3>
             </div>
@@ -312,11 +312,11 @@ export default function Academy() {
                   </div>
 
                   <div className="relative mt-8">
-                    <p className="text-[9px] font-bold uppercase tracking-[0.14em] text-[#f07836]">
+                    <p className="text-[9px] font-bold uppercase tracking-[0.01em]  text-[#f07836]">
                       {program.subtitle}
                     </p>
 
-                    <h4 className="mt-2 text-[21px] font-semibold tracking-[-0.05em] text-[#193d2e]">
+                    <h4 className="mt-2 text-[21px] font-semibold text-[#193d2e]">
                       {program.title}
                     </h4>
 
@@ -354,7 +354,7 @@ export default function Academy() {
                 Your next chapter starts here
               </p>
 
-              <h3 className="max-w-[550px] text-[clamp(1.8rem,4vw,3rem)] font-semibold leading-[1.05] tracking-[-0.06em] text-white">
+              <h3 className="max-w-[550px] text-[clamp(1.8rem,4vw,3rem)] font-semibold leading-[1.05] text-white">
                 Let&apos;s find the right class for you.
               </h3>
 

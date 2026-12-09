@@ -49,37 +49,28 @@ export default function Hero() {
   return (
     <section
       id="home"
-      className="relative overflow-hidden bg-[#fbfaf7] pt-28 sm:pt-32"
+      className="relative overflow-hidden bg-[#fbfaf7] pt-24 sm:pt-28"
     >
       {/* Subtle background decoration */}
       <div className="pointer-events-none absolute left-1/2 top-40 h-[500px] w-[500px] -translate-x-1/2 rounded-full bg-[#f07836]/[0.045] blur-[120px]" />
 
       {/* ================= HERO INTRO ================= */}
       <div className="relative z-10 mx-auto max-w-[1350px] px-5 sm:px-8">
-        {/* Greeting */}
-        <div className="flex justify-center">
-          <div className="flex items-center gap-2 rounded-full border border-[#e8e5dd] bg-white px-4 py-2 shadow-sm">
-            <span className="h-2 w-2 rounded-full bg-[#f07836]" />
-            <span className="text-[9px] font-bold uppercase tracking-[0.2em] text-[#365445] sm:text-[10px] text-center">
-              Educator · Mentor · Founder, Shakti Academy
-            </span>
-            <Sparkles size={12} className="text-[#f07836]" />
-          </div>
-        </div>
-
-        {/* Main heading */}
-        <div className="mx-auto mt-6 max-w-[900px] text-center">
-          <h1 className="animate-[fade-in_0.8s_ease-out_both] text-[clamp(3.2rem,7vw,6.8rem)] font-semibold leading-[0.92] tracking-[-0.01em] text-[#191d1a]">
-            I&apos;m Keeyur,
-            <br />
-            <span className="text-[#08734d]">Educator & Mentor.</span>
-          </h1>
-        </div>
+        
+        <div className="mx-auto mt-6 max-w-[1000px] text-center">
+  <h1 className="animate-[fade-in_0.8s_ease-out_both] text-[clamp(3.2rem,7vw,6.8rem)] font-medium leading-[1.05] tracking-[-0.045em] text-[#191d1a]">
+    I&apos;m Keeyur,
+    <br />
+    <span className="font-semibold tracking-[-0.04em] text-[#08734d] [font-family:var(--font-outfit)]">
+  Educator & Mentor.
+</span> 
+  </h1>
+</div>
 
         {/* ================= CENTER PORTRAIT ================= */}
         <div className="relative mx-auto mt-7 h-[470px] max-w-[1000px] sm:h-[550px] lg:h-[590px]">
           {/* Orange circular backdrop */}
-          <div className="absolute -bottom-60 left-1/2 h-[290px] w-[390px] -translate-x-1/2 rounded-full bg-[#ffa96d] shadow-[0_0_80px_rgba(240,120,54,0.12)] sm:h-[390px] sm:w-[390px] lg:h-[640px] lg:w-[640px]" />
+          <div className="absolute -bottom-20 md:-bottom-30 lg:-bottom-60 left-1/2 h-[290px] w-[390px] -translate-x-1/2 rounded-full bg-[#ffa96d] shadow-[0_0_80px_rgba(240,120,54,0.12)] sm:h-[490px] sm:w-[490px] lg:h-[640px] lg:w-[640px]" />
           {/* Small decorative marks */}
           <div className="absolute left-[13%] top-[36%] hidden rotate-[-15deg] text-[#f07836] sm:block">
             <Sparkles size={28} strokeWidth={1.5} />
@@ -109,7 +100,7 @@ export default function Hero() {
                 <Sparkles key={i} size={11} fill="currentColor" />
               ))}
             </div>
-            <p className="text-[34px] font-bold leading-none tracking-[-0.06em] text-[#1d2921]">
+            <p className="text-[34px] font-bold leading-none text-[#1d2921]">
               18+
             </p>
             <p className="mt-2 text-[10px] font-medium text-[#747a73]">
@@ -185,7 +176,7 @@ export default function Hero() {
                 What I teach
               </p>
 
-              <h2 className="text-[32px] font-semibold tracking-[-0.05em] sm:text-[42px]">
+              <h2 className="text-[32px] font-semibold sm:text-[42px]">
                 Learning made simpler.
               </h2>
             </div>
@@ -250,7 +241,7 @@ export default function Hero() {
                     <GraduationCap size={21} />
                   </div>
 
-                  <p className="text-[clamp(2rem,4vw,3rem)] font-bold leading-none tracking-[-0.06em] text-white">
+                  <p className="text-[clamp(2rem,4vw,3rem)] font-bold leading-none text-white">
                     <AnimatedCounter
                       value={5000}
                       suffix="+"
@@ -269,7 +260,7 @@ export default function Hero() {
                     <BookOpen size={21} />
                   </div>
 
-                  <p className="text-[clamp(2rem,4vw,3rem)] font-bold leading-none tracking-[-0.06em] text-white">
+                  <p className="text-[clamp(2rem,4vw,3rem)] font-bold leading-none text-white">
                     <AnimatedCounter
                       value={18}
                       suffix="+"
@@ -288,7 +279,7 @@ export default function Hero() {
                     <BookOpen size={21} />
                   </div>
 
-                  <p className="text-[clamp(2rem,4vw,3rem)] font-bold leading-none tracking-[-0.06em] text-white">
+                  <p className="text-[clamp(2rem,4vw,3rem)] font-bold leading-none text-white">
                     <AnimatedCounter
                       value={934}
                       suffix="+"
@@ -302,29 +293,31 @@ export default function Hero() {
                 </div>
 
                 {/* Teaching range */}
-                <div className="group flex flex-col items-center text-center">
-                  <div className="mb-3 grid h-10 w-10 place-items-center rounded-xl bg-[#08734d]/20 text-[#45b98a] transition-transform duration-300 group-hover:-translate-y-1">
-                    <Atom size={21} />
-                  </div>
+                {/* Teaching range */}
+{/* Teaching range */}
+<div className="group flex flex-wrap min-w-0 flex-col items-center text-center lg:border-l lg:border-white/10">
+  <div className="mb-3 grid h-10 w-10 place-items-center rounded-xl bg-[#08734d]/20 text-[#45b98a] transition-transform duration-300 group-hover:-translate-y-1">
+    <Atom size={21} />
+  </div>
 
-                  <div className="flex items-center gap-1 mt-3">
-                    <p className="text-[clamp(1.5rem,2vw,2.5rem)] font-bold leading-none tracking-[-0.06em] text-white">
-                      Class 7
-                    </p>
+  <div className="flex min-h-[58px] flex-col items-center justify-center gap-0 md:gap-1 sm:flex-row sm:gap-2">
+  <p className="text-[clamp(1.1rem,2vw,1rem)] font-bold leading-none tracking-tight text-white">
+    Class 7
+  </p>
 
-                    <p className="my-1 text-[11px] font-semibold text-[#f07836]">
-                      _
-                    </p>
+  <span className="text-xs font-semibold text-[#f07836] sm:text-sm">
+    —
+  </span>
 
-                    <p className="text-[clamp(1.5rem,2vw,2.5rem)] font-bold leading-none tracking-[-0.06em] text-white">
-                      Engineering
-                    </p>
-                  </div>
+  <p className="text-[clamp(1.1rem,2vw,1rem)] font-bold leading-none tracking-tight text-white">
+    Engineering
+  </p>
+</div>
 
-                  <p className="mt-5 text-[10px] font-semibold uppercase tracking-[0.15em] text-white/45 sm:text-[11px]">
-                    Complete learning journey
-                  </p>
-                </div>
+  <p className="mt-3 text-[10px] font-semibold uppercase tracking-[0.15em] text-white/45 sm:text-[11px]">
+    Every Learning Stage
+  </p>
+</div>
               </div>
             </div>
           </div>

@@ -196,10 +196,10 @@ function CourseCard({ course }: { course: (typeof courses)[number] }) {
           {course.category}
         </p>
 
-        <h3 className="mt-3 text-[30px] font-semibold leading-[0.98] tracking-[-0.065em] sm:text-[36px]">
+        <h3 className="mt-3 text-[30px] font-semibold leading-[0.98] sm:text-[36px]">
           {course.title}
           <span
-            className={`mt-1 block text-[19px] font-medium tracking-[-0.04em] ${
+            className={`mt-1 block text-[19px] font-medium ${
               course.featured ? "text-[#ffad78]" : "text-[#f07836]"
             }`}
           >
@@ -225,7 +225,7 @@ function CourseCard({ course }: { course: (typeof courses)[number] }) {
       <div className="relative space-y-4">
         <div>
           <p
-            className={`mb-1.5 text-[9px] font-bold uppercase tracking-[0.14em] ${
+            className={`mb-1.5 text-[9px] font-bold uppercase tracking-[0.01em]  ${
               course.featured ? "text-[#ffad78]" : "text-[#16805a]"
             }`}
           >
@@ -243,7 +243,7 @@ function CourseCard({ course }: { course: (typeof courses)[number] }) {
 
         <div>
           <p
-            className={`mb-1.5 text-[9px] font-bold uppercase tracking-[0.14em] ${
+            className={`mb-1.5 text-[9px] font-bold uppercase tracking-[0.01em]  ${
               course.featured ? "text-[#ffad78]" : "text-[#16805a]"
             }`}
           >
@@ -261,7 +261,7 @@ function CourseCard({ course }: { course: (typeof courses)[number] }) {
 
         <div>
           <p
-            className={`mb-1.5 text-[9px] font-bold uppercase tracking-[0.14em] ${
+            className={`mb-1.5 text-[9px] font-bold uppercase tracking-[0.01em]  ${
               course.featured ? "text-[#ffad78]" : "text-[#16805a]"
             }`}
           >
@@ -348,10 +348,10 @@ export default function Teaching() {
               </p>
             </div>
 
-            <h2 className="max-w-[800px] text-[clamp(3rem,6vw,5.8rem)] font-semibold leading-[0.94] tracking-[-0.075em] text-[#193d2e]">
+            <h2 className=" text-[clamp(2.5rem,5vw,5rem)] font-semibold leading-[0.94] text-[#193d2e]">
               Wherever you are,
-              <br />
-              there&apos;s a{" "}
+              {/* <br /> */}
+              there&apos;s a{" "} <br/>
               <span className="text-[#16805a]">place to start.</span>
             </h2>
           </div>
@@ -416,7 +416,7 @@ export default function Teaching() {
                 </p>
               </div>
 
-              <h3 className="max-w-[460px] text-[clamp(2.2rem,4vw,3.8rem)] font-semibold leading-[0.98] tracking-[-0.07em]">
+              <h3 className="max-w-[460px] text-[clamp(2.2rem,4vw,3.8rem)] font-semibold leading-[0.98] tracking-[-0.01em]">
                 Some lessons
                 <br />
                 go <span className="text-[#ffad78]">beyond</span>

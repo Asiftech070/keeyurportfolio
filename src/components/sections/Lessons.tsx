@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useMemo, useState } from "react";
@@ -121,8 +120,7 @@ export default function Lessons() {
   const filteredLessons = useMemo(() => {
     return lessons.filter((lesson) => {
       const matchesStage =
-        activeStage === "All lessons" ||
-        lesson.category === activeStage;
+        activeStage === "All lessons" || lesson.category === activeStage;
 
       const matchesSearch =
         lesson.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
@@ -155,15 +153,17 @@ export default function Lessons() {
           </div>
 
           <p className="max-w-xl text-base leading-8 text-[#66736b] lg:justify-self-end">
-            Missed a class? Revising before an exam? Find a concept,
-            revisit it, and learn at your own pace. These free lessons
-            are here whenever you need them.
+            Missed a class? Revising before an exam? Find a concept, revisit it,
+            and learn at your own pace. These free lessons are here whenever you
+            need them.
           </p>
         </div>
 
         {/* FEATURED VIDEO */}
-        <div className="mb-20 grid overflow-hidden rounded-[28px] bg-[#193d2e] shadow-xl lg:grid-cols-[1.2fr_0.8fr]">
-          <div className="relative aspect-video min-h-[260px] bg-black lg:aspect-auto lg:min-h-[440px]">
+
+        <div className="mb-20 grid w-full min-w-0 max-w-full grid-cols-1 overflow-hidden rounded-[28px] bg-[#193d2e] shadow-xl lg:grid-cols-[1.2fr_0.8fr]">
+          {/* Featured video */}
+          <div className="relative aspect-video min-h-[260px] w-full min-w-0 max-w-full bg-black lg:aspect-auto lg:min-h-[440px]">
             <iframe
               className="absolute inset-0 h-full w-full"
               src={`https://www.youtube-nocookie.com/embed/${featuredVideo.id}?rel=0`}
@@ -174,32 +174,40 @@ export default function Lessons() {
             />
           </div>
 
-          <div className="flex flex-col justify-center px-7 py-10 sm:px-10 lg:px-12 lg:py-14">
-            <div className="mb-6 flex w-fit items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-2 text-xs font-bold uppercase tracking-[0.16em] text-white">
-              <Play size={13} fill="currentColor" />
+          {/* Featured video content */}
+          <div className="flex w-full min-w-0 max-w-full flex-col justify-center overflow-hidden px-5 py-8 sm:px-10 sm:py-10 lg:px-12 lg:py-14">
+            {/* Start here badge */}
+            <div className="mb-6 flex w-fit max-w-full items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-2 text-xs font-bold uppercase tracking-[0.16em] text-white">
+              <Play size={13} fill="currentColor" className="shrink-0" />
               Start here
             </div>
 
-            <p className="mb-3 text-sm font-semibold uppercase tracking-[0.16em] text-[#f5a16f]">
+            {/* Eyebrow */}
+            <p className="mb-3 break-words text-sm font-semibold uppercase tracking-[0.16em] text-[#f5a16f]">
               Your teacher, your learning journey
             </p>
 
-            <h3 className="mb-5 text-3xl font-semibold leading-tight text-white sm:text-4xl">
+            {/* Title */}
+            <h3 className="mb-5 max-w-full break-words text-3xl font-semibold leading-tight text-white sm:text-4xl">
               {featuredVideo.title}
             </h3>
 
-            <p className="mb-8 text-sm leading-7 text-white/70 sm:text-base">
+            {/* Description */}
+            <p className="mb-8 max-w-full break-words text-sm leading-7 text-white/70 sm:text-base">
               {featuredVideo.description}
             </p>
 
+            {/* YouTube CTA */}
             <a
               href="https://www.youtube.com/@ProfKeeyurKhatri"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex w-fit items-center gap-3 rounded-full bg-[#f07836] px-6 py-3.5 text-sm font-bold text-white transition-all duration-300 hover:-translate-y-1 hover:bg-[#e56727] hover:shadow-lg"
+              className="inline-flex w-fit max-w-full items-center gap-3 rounded-full bg-[#f07836] px-5 py-3.5 text-sm font-bold text-white transition-all duration-300 hover:-translate-y-1 hover:bg-[#e56727] hover:shadow-lg sm:px-6"
             >
-              Explore my YouTube channel
-              <ArrowUpRight size={17} />
+              <span className="text-[12px] md:text-md">
+                Explore my YouTube channel
+              </span>
+              <ArrowUpRight size={17} className="shrink-0" />
             </a>
           </div>
         </div>
@@ -246,9 +254,7 @@ export default function Lessons() {
                     {stage.title}
                   </h4>
 
-                  <p className="text-sm text-[#7b877e]">
-                    {stage.description}
-                  </p>
+                  <p className="text-sm text-[#7b877e]">{stage.description}</p>
 
                   <ChevronRight
                     size={18}
@@ -271,8 +277,8 @@ export default function Lessons() {
                 Find the lesson you need.
               </h3>
               <p className="mt-3 max-w-xl text-sm leading-7 text-[#7b877e]">
-                Browse by class or course. Select a video to watch it
-                on YouTube.
+                Browse by class or course. Select a video to watch it on
+                YouTube.
               </p>
             </div>
 
@@ -387,16 +393,13 @@ export default function Lessons() {
                 School lessons are on their way.
               </h4>
               <p className="mx-auto max-w-lg text-sm leading-7 text-[#7b877e]">
-                We are building a collection of Science and Maths
-                lessons for Classes 7–10. Check back soon for new videos.
+                We are building a collection of Science and Maths lessons for
+                Classes 7–10. Check back soon for new videos.
               </p>
             </div>
           ) : (
             <div className="rounded-3xl border border-dashed border-[#d9dfd5] bg-white px-6 py-14 text-center">
-              <Search
-                size={30}
-                className="mx-auto mb-4 text-[#a0aaa1]"
-              />
+              <Search size={30} className="mx-auto mb-4 text-[#a0aaa1]" />
               <h4 className="mb-2 text-xl font-semibold text-[#193d2e]">
                 No lessons found.
               </h4>
@@ -427,8 +430,8 @@ export default function Lessons() {
               934+ lessons. One place to begin.
             </h3>
             <p className="max-w-xl text-sm leading-7 text-[#718075]">
-              Explore the complete collection of free lessons on
-              Prof. Keeyur Khatri&apos;s YouTube channel.
+              Explore the complete collection of free lessons on Prof. Keeyur
+              Khatri&apos;s YouTube channel.
             </p>
           </div>
 
@@ -436,7 +439,7 @@ export default function Lessons() {
             href="https://www.youtube.com/@ProfKeeyurKhatri"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex shrink-0 items-center justify-center gap-3 rounded-full bg-[#f07836] px-7 py-4 text-sm font-bold text-white transition-all duration-300 hover:-translate-y-1 hover:bg-[#e56727] hover:shadow-lg"
+            className="inline-flex shrink-0 items-center justify-center gap-3 whitespace-nowrap rounded-full bg-[#f07836] px-6 py-3 text-sm font-semibold text-white transition-all duration-300 hover:-translate-y-1 hover:bg-[#e56727] hover:shadow-lg"
           >
             <Play size={16} fill="currentColor" />
             See all 934+ lessons

@@ -88,7 +88,7 @@ export default function About() {
   return (
     <section
       id="about"
-      className="relative isolate overflow-hidden bg-[#f5f7f1] px-5 py-20 sm:px-8 sm:py-24 lg:px-12 lg:py-28"
+      className="relative isolate overflow-hidden bg-[#f5f7f1] px-5 pt-20 sm:px-8 pb-4max-w-[500px] text-[clamp(2.7rem,5vw,4.5rem)] font-semibold leading-[0.98] text-[#193d2e] sm:pt-24 lg:px-12 lg:pt -28"
     >
       {/* Background decoration */}
       <div className="pointer-events-none absolute -right-40 top-0 -z-10 h-[450px] w-[450px] rounded-full bg-[#f07836]/[0.07] blur-[110px]" />
@@ -113,7 +113,7 @@ export default function About() {
               </span>
             </div>
 
-            <h2 className="max-w-[570px] text-[clamp(2.8rem,5vw,5rem)] font-semibold leading-[0.98] tracking-[-0.07em] text-[#193d2e]">
+            <h2 className="max-w-[570px] text-[clamp(2.8rem,5vw,5rem)] font-semibold leading-[0.98] text-[#193d2e]">
               Start with the why.
               <br />
 
@@ -196,7 +196,7 @@ export default function About() {
                   />
                 </div>
 
-                <p className="text-[clamp(2rem,4vw,3.2rem)] font-bold leading-none tracking-[-0.07em] text-[#193d2e]">
+                <p className="text-[clamp(2rem,4vw,3.2rem)] font-bold leading-none text-[#193d2e]">
                   <AnimatedCounter value={18} suffix="+" />
                 </p>
 
@@ -215,7 +215,7 @@ export default function About() {
                   <Users size={19} className="text-[#e97836]" />
                 </div>
 
-                <p className="text-[clamp(2rem,4vw,3.2rem)] font-bold leading-none tracking-[-0.07em] text-[#193d2e]">
+                <p className="text-[clamp(2rem,4vw,3.2rem)] font-bold leading-none text-[#193d2e]">
                   <AnimatedCounter value={5000} suffix="+" />
                 </p>
 
@@ -232,7 +232,7 @@ export default function About() {
                       Free learning for everyone
                     </p>
 
-                    <p className="mt-3 text-[clamp(2.5rem,5vw,4rem)] font-bold leading-none tracking-[-0.07em]">
+                    <p className="mt-3 text-[clamp(2.5rem,5vw,4rem)] font-bold leading-none tracking-[-0.01em]">
                       <AnimatedCounter value={934} suffix="+" />
                     </p>
 
@@ -293,7 +293,7 @@ export default function About() {
                 The person behind the teaching
               </p>
 
-              <h3 className="mt-2 text-2xl font-semibold tracking-[-0.05em] text-[#193d2e] sm:text-3xl">
+              <h3 className="mt-2 text-2xl font-semibold text-[#193d2e] sm:text-3xl">
                 More than just a teacher.
               </h3>
             </div>
@@ -360,7 +360,7 @@ export default function About() {
               Things my students know about me
             </p>
 
-            <h3 className="mt-3 text-2xl font-semibold leading-tight tracking-[-0.05em] text-[#193d2e] sm:text-3xl">
+            <h3 className="mt-3 text-2xl font-semibold leading-tight text-[#193d2e] sm:text-3xl">
               It&apos;s not just about finishing the syllabus.
             </h3>
           </div>
