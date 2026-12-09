@@ -160,9 +160,8 @@ export default function Navbar() {
                 : "h-[68px] border-[#e9e8ed] bg-[#f8f9fc]/90 shadow-[0_4px_20px_rgba(30,35,55,0.04)] backdrop-blur-xl"
             }`}
           >
-            {/* Brand */}
             <a
-              href="/home"
+              href="/"
               onClick={closeMenu}
               className="group flex min-w-0 items-center gap-3 justify-self-start"
             >
