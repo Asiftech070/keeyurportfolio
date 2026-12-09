@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
@@ -34,13 +33,35 @@ export default function Navbar() {
         document.documentElement.scrollHeight - window.innerHeight;
 
       setScrolled(scrollTop > 25);
+
       setProgress(
-        maxScroll > 0
-          ? Math.min(100, (scrollTop / maxScroll) * 100)
-          : 0
+        maxScroll > 0 ? Math.min(100, (scrollTop / maxScroll) * 100) : 0,
       );
 
-      if (scrollTop < 100) setActive("");
+      if (scrollTop < 100) {
+        setActive("");
+      } else {
+        const activationPoint = window.innerHeight * 0.35;
+
+        let currentSection = "";
+
+        navLinks.forEach(({ href }) => {
+          const section = document.querySelector(href);
+
+          if (!section) return;
+
+          const rect = section.getBoundingClientRect();
+
+          if (rect.top <= activationPoint && rect.bottom > activationPoint) {
+            currentSection = href;
+          }
+        });
+
+        if (currentSection) {
+          setActive(currentSection);
+        }
+      }
+
       ticking = false;
     };
 
@@ -74,7 +95,7 @@ export default function Navbar() {
       },
       {
         rootMargin: "-30% 0px -60% 0px",
-      }
+      },
     );
 
     navLinks.forEach(({ href }) => {
@@ -117,9 +138,7 @@ export default function Navbar() {
         onClick={closeMenu}
         aria-hidden="true"
         className={`fixed inset-0 z-[90] bg-[#20213b]/30 backdrop-blur-sm transition-opacity duration-300 xl:hidden ${
-          menuOpen
-            ? "opacity-100"
-            : "pointer-events-none opacity-0"
+          menuOpen ? "opacity-100" : "pointer-events-none opacity-0"
         }`}
       />
 

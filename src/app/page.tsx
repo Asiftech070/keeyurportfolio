@@ -9,9 +9,10 @@ import Path from "../components/sections/path";
 import Academy from "../components/sections/Academy";
 import Teaching from "../components/sections/Teaching";
 import Lessons from "../components/sections/Lessons";
-import StudentNotes from "@/components/sections/StudentNotes";
-import GivingBack from "@/components/sections/GivingBack";
-import ContactFooter from "@/components/sections/ContactFooter";
+import StudentNotes from "../components/sections/StudentNotes";
+import GivingBack from "../components/sections/GivingBack";
+import Footer from "../components/layout/Footer";
+import Contact from "../components/sections/Contact";
 
 const sections = [
   { id: "about", name: "About", number: "01" },
@@ -36,7 +37,8 @@ export default function Home() {
       <Lessons/>
       <StudentNotes/>
       <GivingBack/>
-      <ContactFooter/>
+      <Contact/>
+      <Footer/>
     </>
   );
 }

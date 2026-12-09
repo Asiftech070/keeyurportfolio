@@ -74,12 +74,6 @@ export default function Hero() {
             <br />
             <span className="text-[#08734d]">Educator & Mentor.</span>
           </h1>
-
-          {/* <p className="mx-auto mt-5 max-w-[530px] text-[13px] leading-6 text-[#747a73] sm:text-[14px]">
-            I make tough ideas click. For over 18 years, I&apos;ve
-            helped students turn difficult concepts into
-            confidence and academic success.
-          </p> */}
         </div>
 
         {/* ================= CENTER PORTRAIT ================= */}
@@ -173,20 +167,11 @@ export default function Hero() {
               Free lessons
             </a>
           </div>
-
-          {/* Portrait name label */}
-          {/* <div className="absolute bottom-20 left-1/2 z-20 -translate-x-1/2 whitespace-nowrap rounded-full border border-white/80 bg-white/90 px-4 py-2 text-[10px] font-semibold text-[#263c2e] shadow-md backdrop-blur-md">
-            Prof. Keeyur Khatri
-            <span className="ml-2 font-normal text-[#8b938b]">
-              · Shakti Academy
-            </span>
-          </div> */}
         </div>
       </div>
 
       {/* ================= BLACK SERVICES PANEL ================= */}
       <div
-        id="teaching"
         className="relative z-40 -mt-10 overflow-hidden bg-[#171917] px-5 pb-10 pt-10 text-white shadow-[0_-20px_60px_rgba(0,0,0,0.10)] sm:px-8 sm:pt-12 lg:px-12"
       >
         <div className="pointer-events-none absolute -right-32 -top-32 h-[350px] w-[350px] rounded-full bg-[#f07836]/10 blur-[100px]" />
@@ -250,8 +235,6 @@ export default function Hero() {
 
           {/* ================= ANIMATED STATISTICS ================= */}
           <div className="relative mt-5 overflow-hidden p-2">
-            {/* Background decoration */}
-            {/* <div className="pointer-events-none absolute -right-20 -top-24 h-64 w-64 rounded-full bg-[#f07836]/[0.08] blur-[80px]" /> */}
 
             <div className="relative">
               <div className="mb-8 text-center">

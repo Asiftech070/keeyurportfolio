@@ -44,9 +44,9 @@ export default function NotFound() {
         </h2>
 
         <p className="mx-auto mt-5 max-w-lg text-base leading-8 text-[#193d2e]/65 sm:text-lg">
-          Looks like the page you're searching for doesn't exist,
+          Looks like the page you&apos;re searching for doesn&apos;t exist,
           has moved, or the link might be incorrect.
-          Don't worry. Let's get you back on track.
+          Don&apos;t worry. Let&apos;s get you back on track.
         </p>
 
         {/* Actions */}

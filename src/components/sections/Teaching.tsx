@@ -344,7 +344,7 @@ export default function Teaching() {
               <span className="h-[2px] w-5 bg-[#f07836]" />
 
               <p className="text-[10px] font-bold uppercase tracking-[0.23em] text-[#08734d]">
-                How I teach
+                What I teach
               </p>
             </div>
 
