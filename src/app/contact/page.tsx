@@ -72,7 +72,7 @@ ${message}
 
       <div className="pointer-events-none absolute -bottom-40 -left-40 h-[500px] w-[500px] rounded-full bg-[#193d2e]/[0.05] blur-[120px]" />
 
-      <div className="relative mx-auto max-w-7xl px-5 py-16 sm:px-8 sm:py-20 lg:px-12 lg:py-24">
+      <div className="relative mx-auto max-w-7xl px-5 py-8 sm:px-8 sm:py-10 lg:px-12 lg:py-14">
 
         {/* Heading */}
         <div className="mb-14 max-w-3xl sm:mb-16">
@@ -511,26 +511,6 @@ ${message}
             </div>
 
           </div>
-        </div>
-
-        {/* Bottom footer note */}
-        <div className="mt-16 flex flex-col items-center justify-between gap-4 border-t border-[#193d2e]/10 pt-8 sm:flex-row">
-
-          <p className="text-xs text-[#193d2e]/45">
-            Shakti Academy · Learning, growing and moving forward.
-          </p>
-
-          <a
-            href="#top"
-            className="group inline-flex items-center gap-2 text-xs font-semibold text-[#193d2e]/60 transition-colors hover:text-[#f07836]"
-          >
-            Back to top
-            <ArrowUpRight
-              size={15}
-              className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-            />
-          </a>
-
         </div>
 
       </div>
