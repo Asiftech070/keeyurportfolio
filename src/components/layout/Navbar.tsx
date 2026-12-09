@@ -154,10 +154,10 @@ export default function Navbar() {
           }`}
         >
           <div
-            className={`relative grid grid-cols-[1fr_auto] items-center rounded-[20px] border px-3 transition-all duration-500 sm:px-5 lg:px-6 xl:grid-cols-[minmax(220px,1fr)_auto_minmax(150px,1fr)] xl:gap-4 ${
+            className={`relative grid grid-cols-[1fr_auto] items-center rounded-full border px-3 transition-all duration-500 sm:px-5 lg:px-6 xl:grid-cols-[minmax(220px,1fr)_auto_minmax(150px,1fr)] xl:gap-4 ${
               scrolled
-                ? "h-[66px] border-[#e9e8ed] bg-[#f8f9fc]/95 shadow-[0_8px_30px_rgba(30,35,55,0.08)] backdrop-blur-2xl"
-                : "h-[80px] border-[#e9e8ed] bg-[#f8f9fc]/90 shadow-[0_4px_20px_rgba(30,35,55,0.04)] backdrop-blur-xl"
+                ? "h-[58px] border-[#e9e8ed] bg-[#f8f9fc]/95 shadow-[0_8px_30px_rgba(30,35,55,0.08)] backdrop-blur-2xl"
+                : "h-[68px] border-[#e9e8ed] bg-[#f8f9fc]/90 shadow-[0_4px_20px_rgba(30,35,55,0.04)] backdrop-blur-xl"
             }`}
           >
             {/* Brand */}
@@ -243,11 +243,15 @@ export default function Navbar() {
             </button>
 
             {/* Scroll progress */}
-            <span
+            <div
               aria-hidden="true"
-              className="absolute bottom-0 left-0 h-[2px] rounded-full bg-gradient-to-r from-[#f07836] to-[#65a36a] transition-[width] duration-150"
-              style={{ width: `${progress}%` }}
-            />
+              className="pointer-events-none absolute -bottom-[1.5px] left-5 right-5 h-[2px] overflow-hidden rounded-full"
+            >
+              <span
+                className="block h-full rounded-full bg-gradient-to-r from-[#f07836] to-[#65a36a] transition-[width] duration-150"
+                style={{ width: `${progress}%` }}
+              />
+            </div>
           </div>
 
           {/* Mobile navigation */}
