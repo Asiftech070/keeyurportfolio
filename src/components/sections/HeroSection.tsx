@@ -60,7 +60,7 @@ export default function Hero() {
         <div className="flex justify-center">
           <div className="flex items-center gap-2 rounded-full border border-[#e8e5dd] bg-white px-4 py-2 shadow-sm">
             <span className="h-2 w-2 rounded-full bg-[#f07836]" />
-            <span className="text-[9px] font-bold uppercase tracking-[0.2em] text-[#365445] sm:text-[10px]">
+            <span className="text-[9px] font-bold uppercase tracking-[0.2em] text-[#365445] sm:text-[10px] text-center">
               Educator · Mentor · Founder, Shakti Academy
             </span>
             <Sparkles size={12} className="text-[#f07836]" />
@@ -69,7 +69,7 @@ export default function Hero() {
 
         {/* Main heading */}
         <div className="mx-auto mt-6 max-w-[900px] text-center">
-          <h1 className="animate-[fade-in_0.8s_ease-out_both] text-[clamp(3.2rem,7.8vw,6.8rem)] font-semibold leading-[0.92] tracking-[-0.075em] text-[#191d1a]">
+          <h1 className="animate-[fade-in_0.8s_ease-out_both] text-[clamp(3.2rem,7vw,6.8rem)] font-semibold leading-[0.92] tracking-[-0.01em] text-[#191d1a]">
             I&apos;m Keeyur,
             <br />
             <span className="text-[#08734d]">Educator & Mentor.</span>
@@ -118,7 +118,7 @@ export default function Hero() {
           </div>
 
           {/* Portrait image */}
-          <div className="absolute inset-x-0 bottom-10 left-10 z-10 mx-auto h-full w-full max-w-[580px]">
+          <div className="absolute inset-x-0 bottom-10 left-4 md:left-10 z-10 mx-auto h-full w-full max-w-[580px]">
             <Image
               src="/assets/professor-keeyur-khatri-cutout.png"
               alt="Prof. Keeyur Khatri"
@@ -138,7 +138,7 @@ export default function Hero() {
           </div>
 
           {/* Mobile academy label */}
-          <div className="absolute right-0 top-[40%] z-20 rounded-lg border border-white bg-white/90 px-3 py-2 shadow-lg backdrop-blur sm:right-[5%] lg:hidden">
+          <div className="absolute -right-3 -top-5 md:right-0 md:top-[40%] z-20 rounded-lg border border-white bg-white/90 px-3 py-2 shadow-lg backdrop-blur sm:right-[5%] lg:hidden">
             <p className="text-[10px] font-bold text-[#183d30]">
               Shakti Academy
             </p>
