@@ -371,7 +371,7 @@ export default function Teaching() {
         </div>
 
         {/* QUICK SUBJECT STRIP */}
-        <div className="mt-10 flex flex-wrap gap-2 border-y border-[#dce7dc] py-5">
+        <div className="mt-10 flex flex-wrap gap-2 border-y border-[#dce7dc] py-5" id="picker">
           {subjects.map((subject) => {
             const Icon = subject.icon;
 
