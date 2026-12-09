@@ -1,6 +1,8 @@
+import Navbar from "@/components/layout/Navbar";
 import "./globals.css";
 import type { Metadata } from "next";
 import { Outfit } from "next/font/google";
+import Footer from "@/components/layout/Footer";
 
 const outfit = Outfit({
   subsets: ["latin"],
@@ -21,7 +23,9 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className={`${outfit.variable} antialiased`}>
+        <Navbar/>
         {children}
+        <Footer/>
       </body>
     </html>
   );

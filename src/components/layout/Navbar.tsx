@@ -162,7 +162,7 @@ export default function Navbar() {
           >
             {/* Brand */}
             <a
-              href="#home"
+              href="/"
               onClick={closeMenu}
               className="group flex min-w-0 items-center gap-3 justify-self-start"
             >
@@ -219,7 +219,7 @@ export default function Navbar() {
             {/* Desktop magnetic CTA */}
             <div className="hidden justify-self-end xl:block">
               <MagneticButton
-                href="#contact"
+                href="/contact"
                 className="group inline-flex items-center gap-3 rounded-full bg-[#f07836] py-[6px] pl-5 pr-[6px] text-[12px] font-bold leading-none text-white shadow-[0_5px_16px_rgba(240,120,54,0.24)] transition-colors duration-300 hover:bg-[#e96d2e] hover:shadow-[0_9px_24px_rgba(240,120,54,0.36)]"
               >
                 <span>Let&apos;s talk</span>
@@ -297,7 +297,7 @@ export default function Navbar() {
               </div>
 
               <a
-                href="#contact"
+                href="/contact"
                 onClick={closeMenu}
                 className="mt-3 flex items-center justify-center gap-2 rounded-full bg-[#f07836] px-6 py-4 text-[15px] font-bold text-white shadow-lg shadow-[#f07836]/25 transition-all hover:bg-[#e96d2e] active:scale-[0.98]"
               >

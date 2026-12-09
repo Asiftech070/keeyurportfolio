@@ -56,16 +56,15 @@ export default function Hero() {
 
       {/* ================= HERO INTRO ================= */}
       <div className="relative z-10 mx-auto max-w-[1350px] px-5 sm:px-8">
-        
         <div className="mx-auto mt-6 max-w-[1000px] text-center">
-  <h1 className="animate-[fade-in_0.8s_ease-out_both] text-[clamp(3.2rem,7vw,6.8rem)] font-medium leading-[1.05] tracking-[-0.045em] text-[#191d1a]">
-    I&apos;m Keeyur,
-    <br />
-    <span className="font-semibold tracking-[-0.04em] text-[#08734d] [font-family:var(--font-outfit)]">
-  Educator & Mentor.
-</span> 
-  </h1>
-</div>
+          <h1 className="animate-[fade-in_0.8s_ease-out_both] text-[clamp(3.2rem,7vw,6.8rem)] font-medium leading-[1.05] tracking-[-0.045em] text-[#191d1a]">
+            I&apos;m Keeyur,
+            <br />
+            <span className="font-semibold tracking-[-0.04em] text-[#08734d] [font-family:var(--font-outfit)]">
+              Educator & Mentor.
+            </span>
+          </h1>
+        </div>
 
         {/* ================= CENTER PORTRAIT ================= */}
         <div className="relative mx-auto mt-7 h-[470px] max-w-[1000px] sm:h-[550px] lg:h-[590px]">
@@ -121,19 +120,24 @@ export default function Hero() {
           </div>
 
           {/* Mobile experience label */}
-          <div className="absolute left-0 top-[25%] z-20 rounded-lg border border-white bg-white/90 px-3 py-2 shadow-lg backdrop-blur sm:left-[5%] lg:hidden">
-            <p className="text-[17px] font-bold leading-none text-[#183d30]">
+          {/* Mobile experience badge */}
+          <div className="absolute left-0 top-[25%] z-20 rounded-lg border border-[#dce8dd] bg-white/95 px-2.5 py-2 shadow-lg backdrop-blur sm:left-[5%] sm:px-3 sm:py-2.5 lg:hidden">
+            <p className="text-[15px] font-bold leading-none text-[#183d30] sm:text-[17px]">
               18+
             </p>
-            <p className="mt-1 text-[9px] text-[#78857c]">Years teaching</p>
+            <p className="mt-1 text-[8px] text-[#78857c] sm:text-[9px]">
+              Years teaching
+            </p>
           </div>
 
-          {/* Mobile academy label */}
-          <div className="absolute -right-3 -top-5 md:right-0 md:top-[40%] z-20 rounded-lg border border-white bg-white/90 px-3 py-2 shadow-lg backdrop-blur sm:right-[5%] lg:hidden">
-            <p className="text-[10px] font-bold text-[#183d30]">
+          {/* Mobile academy badge */}
+          <div className="absolute -right-2 -top-4 z-20 rounded-lg border border-[#dce8dd] bg-white/95 px-2.5 py-2 shadow-lg backdrop-blur sm:right-[5%] sm:top-[40%] sm:px-3 sm:py-2.5 lg:hidden">
+            <p className="text-[9px] font-bold text-[#183d30] sm:text-[10px]">
               Shakti Academy
             </p>
-            <p className="mt-1 text-[9px] text-[#78857c]">Since 2012</p>
+            <p className="mt-1 text-[8px] text-[#78857c] sm:text-[9px]">
+              Since 2012
+            </p>
           </div>
 
           {/* Buttons over portrait */}
@@ -162,9 +166,7 @@ export default function Hero() {
       </div>
 
       {/* ================= BLACK SERVICES PANEL ================= */}
-      <div
-        className="relative z-40 -mt-10 overflow-hidden bg-[#171917] px-5 pb-10 pt-10 text-white shadow-[0_-20px_60px_rgba(0,0,0,0.10)] sm:px-8 sm:pt-12 lg:px-12"
-      >
+      <div className="relative z-40 -mt-10 overflow-hidden bg-[#171917] px-5 pb-10 pt-10 text-white shadow-[0_-20px_60px_rgba(0,0,0,0.10)] sm:px-8 sm:pt-12 lg:px-12">
         <div className="pointer-events-none absolute -right-32 -top-32 h-[350px] w-[350px] rounded-full bg-[#f07836]/10 blur-[100px]" />
 
         <div className="relative mx-auto max-w-[1250px]">
@@ -226,7 +228,6 @@ export default function Hero() {
 
           {/* ================= ANIMATED STATISTICS ================= */}
           <div className="relative mt-5 overflow-hidden p-2">
-
             <div className="relative">
               <div className="mb-8 text-center">
                 <h3 className="mt-2 text-xl font-semibold tracking-tight text-white sm:text-2xl">
@@ -294,30 +295,30 @@ export default function Hero() {
 
                 {/* Teaching range */}
                 {/* Teaching range */}
-{/* Teaching range */}
-<div className="group flex flex-wrap min-w-0 flex-col items-center text-center lg:border-l lg:border-white/10">
-  <div className="mb-3 grid h-10 w-10 place-items-center rounded-xl bg-[#08734d]/20 text-[#45b98a] transition-transform duration-300 group-hover:-translate-y-1">
-    <Atom size={21} />
-  </div>
+                {/* Teaching range */}
+                <div className="group flex flex-wrap min-w-0 flex-col items-center text-center lg:border-l lg:border-white/10">
+                  <div className="mb-3 grid h-10 w-10 place-items-center rounded-xl bg-[#08734d]/20 text-[#45b98a] transition-transform duration-300 group-hover:-translate-y-1">
+                    <Atom size={21} />
+                  </div>
 
-  <div className="flex min-h-[58px] flex-col items-center justify-center gap-0 md:gap-1 sm:flex-row sm:gap-2">
-  <p className="text-[clamp(1.1rem,2vw,1rem)] font-bold leading-none tracking-tight text-white">
-    Class 7
-  </p>
+                  <div className="flex min-h-[58px] flex-col items-center justify-center gap-0 md:gap-1 sm:flex-row sm:gap-2">
+                    <p className="text-[clamp(1.1rem,2vw,1rem)] font-bold leading-none tracking-tight text-white">
+                      Class 7
+                    </p>
 
-  <span className="text-xs font-semibold text-[#f07836] sm:text-sm">
-    —
-  </span>
+                    <span className="text-xs font-semibold text-[#f07836] sm:text-sm">
+                      —
+                    </span>
 
-  <p className="text-[clamp(1.1rem,2vw,1rem)] font-bold leading-none tracking-tight text-white">
-    Engineering
-  </p>
-</div>
+                    <p className="text-[clamp(1.1rem,2vw,1rem)] font-bold leading-none tracking-tight text-white">
+                      Engineering
+                    </p>
+                  </div>
 
-  <p className="mt-3 text-[10px] font-semibold uppercase tracking-[0.15em] text-white/45 sm:text-[11px]">
-    Every Learning Stage
-  </p>
-</div>
+                  <p className="mt-3 text-[10px] font-semibold uppercase tracking-[0.15em] text-white/45 sm:text-[11px]">
+                    Every Learning Stage
+                  </p>
+                </div>
               </div>
             </div>
           </div>

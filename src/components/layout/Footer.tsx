@@ -11,26 +11,31 @@ const socials = [
     name: "Instagram",
     href: "https://www.instagram.com/keeyur.k88",
     icon: "instagram",
+    color: "#E4405F",
   },
   {
     name: "YouTube",
     href: "https://www.youtube.com/@ProfKeeyurKhatri",
     icon: "youtube",
+    color: "#FF0000",
   },
   {
     name: "Facebook",
     href: "https://www.facebook.com/prof.keyurkhatri",
     icon: "facebook",
+    color: "#1877F2",
   },
   {
     name: "WhatsApp",
     href: whatsapp,
     icon: "whatsapp",
+    color: "#25D366",
   },
   {
     name: "Telegram",
     href: "https://t.me/shaktiacademyengg",
     icon: "telegram",
+    color: "#26A5E4",
   },
 ];
 
@@ -136,31 +141,46 @@ export default function Footer() {
             </a>
 
             {/* Social links */}
-            <div className="flex flex-wrap items-start gap-x-5 gap-y-4">
-              {socials.map((social) => (
-                <a
-                  key={social.name}
-                  href={social.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={social.name}
-                  className="group flex items-center gap-2 text-sm font-medium text-[#68766c] transition-colors hover:text-[#f07836]"
-                >
-                  <SocialIcon name={social.icon} />
-                  {social.name}
-                </a>
-              ))}
+<div className="flex flex-wrap items-start gap-x-5 gap-y-4">
+  {socials.map((social) => (
+    <a
+      key={social.name}
+      href={social.href}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={social.name}
+      className="group flex items-center gap-2 text-sm font-medium text-[#68766c] transition-colors duration-300 hover:text-[#193d2e]"
+    >
+      <span
+        className="transition-transform duration-300 group-hover:-translate-y-1"
+        style={{ color: social.color }}
+      >
+        <SocialIcon name={social.icon} />
+      </span>
 
-              <a
-                href="https://www.shaktiacademy.com/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-2 text-sm font-semibold text-[#08734d] transition-colors hover:text-[#f07836]"
-              >
-                Shakti Academy website
-                <ArrowUpRight size={15} />
-              </a>
-            </div>
+      <span
+        className="transition-colors duration-300"
+        style={
+          {
+            "--social-color": social.color,
+          } as React.CSSProperties
+        }
+      >
+        {social.name}
+      </span>
+    </a>
+  ))}
+
+  <a
+    href="https://www.shaktiacademy.com/"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="flex items-center gap-2 text-sm font-semibold text-[#08734d] transition-colors hover:text-[#f07836]"
+  >
+    Shakti Academy website
+    <ArrowUpRight size={15} />
+  </a>
+</div>
           </div>
 
           {/* Wordmark */}

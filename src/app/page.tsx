@@ -28,7 +28,7 @@ const sections = [
 export default function Home() {
   return (
     <>
-      <Navbar />
+      {/* <Navbar /> */}
       <HeroSection />
       <About/>
       <Path/>
@@ -38,7 +38,7 @@ export default function Home() {
       <StudentNotes/>
       <GivingBack/>
       <Contact/>
-      <Footer/>
+      {/* <Footer/> */}
     </>
   );
 }
