@@ -1,6 +1,7 @@
 
 "use client";
 
+import Link from "next/link";
 import { useRef } from "react";
 import type { ReactNode, PointerEvent } from "react";
 
@@ -60,9 +61,9 @@ export default function MagneticButton({
       onPointerLeave={handleLeave}
       className="inline-flex w-fit transform-gpu will-change-transform transition-transform duration-200 ease-out"
     >
-      <a href={href} className={className}>
+      <Link href={href} className={className}>
         {children}
-      </a>
+      </Link>
     </div>
   );
 }

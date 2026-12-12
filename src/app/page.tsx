@@ -30,12 +30,12 @@ export default function Home() {
     <>
       {/* <Navbar /> */}
       <HeroSection />
+      <StudentNotes/>
       <About/>
       <Path/>
       <Academy/>
       <Teaching/>
       <Lessons/>
-      <StudentNotes/>
       <GivingBack/>
       <Contact/>
       {/* <Footer/> */}

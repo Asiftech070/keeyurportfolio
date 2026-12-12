@@ -15,9 +15,7 @@ const testimonials = [
   { id: 8, image: "/assets/testim8.jpg" },
 ];
 
-// Rendered 4 times so the loop stays seamless even on very wide screens
 const COPIES = [0, 1, 2, 3];
-// Auto-scroll speed in pixels per second
 const SPEED = 45;
 
 export default function StudentNotes() {
@@ -46,19 +44,16 @@ export default function StudentNotes() {
     );
   };
 
-  // keep a ref in sync so the animation loop can read it
   useEffect(() => {
     lightboxRef.current = selectedIndex !== null;
   }, [selectedIndex]);
 
-  /* Auto-scrolling carousel (JS-driven, loops seamlessly) */
   useEffect(() => {
     const el = scrollerRef.current;
     if (!el) return;
 
     const setWidth = () => el.scrollWidth / COPIES.length;
 
-    // start on the 2nd copy so we can loop in both directions
     posRef.current = setWidth();
     el.scrollLeft = posRef.current;
 
@@ -75,7 +70,9 @@ export default function StudentNotes() {
       if (!paused) {
         const w = setWidth();
         let next = posRef.current + SPEED * dt;
+
         if (next >= w * 2) next -= w;
+
         posRef.current = next;
         el.scrollLeft = next;
       }
@@ -85,14 +82,17 @@ export default function StudentNotes() {
 
     raf = requestAnimationFrame(tick);
 
-    // user scrolled manually (swipe / trackpad / wheel) -> sync + wrap
     const onScroll = () => {
       if (Math.abs(el.scrollLeft - posRef.current) < 2) return;
+
       const w = setWidth();
       let pos = el.scrollLeft;
+
       if (pos >= w * 2) pos -= w;
       else if (pos < w) pos += w;
+
       if (pos !== el.scrollLeft) el.scrollLeft = pos;
+
       posRef.current = pos;
     };
 
@@ -101,6 +101,7 @@ export default function StudentNotes() {
     return () => {
       cancelAnimationFrame(raf);
       el.removeEventListener("scroll", onScroll);
+
       if (resumeTimer.current) clearTimeout(resumeTimer.current);
     };
   }, []);
@@ -112,7 +113,7 @@ export default function StudentNotes() {
 
   const handleTouchEnd = () => {
     if (resumeTimer.current) clearTimeout(resumeTimer.current);
-    // brief delay so momentum scrolling can finish before auto-scroll resumes
+
     resumeTimer.current = setTimeout(() => {
       touchRef.current = false;
     }, 1500);
@@ -142,25 +143,24 @@ export default function StudentNotes() {
 
       <section
         id="testimonials"
-        className="overflow-hidden bg-[#f8f7f2] pb-16 sm:pb-24"
+        className="overflow-hidden bg-[#F5F7F6] py-10 sm:py-14"
       >
         <div className="mx-auto mb-8 max-w-7xl px-5 sm:mb-12 sm:px-8 lg:px-12">
-          <p className="mb-3 text-xs font-bold uppercase tracking-[0.2em] text-[#f07836] sm:mb-4">
+          <p className="mb-3 text-xs font-bold uppercase tracking-[0.2em] text-[#A47C17] sm:mb-4">
             Student notes
           </p>
 
           <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end sm:gap-5">
-            <h2 className="text-3xl font-semibold tracking-tight text-[#193d2e] sm:text-5xl">
+            <h2 className="text-3xl font-semibold tracking-tight text-[#263238] sm:text-5xl">
               In their own words.
             </h2>
 
-            <p className="text-sm text-[#7b877e]">
+            <p className="text-sm text-[#78858A]">
               A glimpse of what students have shared.
             </p>
           </div>
         </div>
 
-        {/* INFINITE CAROUSEL */}
         <div className="relative w-full">
           <div
             ref={scrollerRef}
@@ -184,10 +184,10 @@ export default function StudentNotes() {
                     type="button"
                     onClick={() => setSelectedIndex(index)}
                     tabIndex={copy === 1 ? 0 : -1}
-                    className="group/card relative h-[300px] w-[220px] shrink-0 overflow-hidden rounded-[18px] border border-[#e5e8df] bg-white p-2 shadow-sm transition duration-300 hover:-translate-y-2 hover:shadow-xl sm:h-[370px] sm:w-[270px]"
+                    className="group/card relative h-[300px] w-[220px] shrink-0 overflow-hidden rounded-[18px] border border-[#DCE2E1] bg-white p-2 shadow-sm transition duration-300 hover:-translate-y-2 hover:border-[#EAC54B] hover:shadow-xl sm:h-[370px] sm:w-[270px]"
                     aria-label={`Open testimonial image ${index + 1}`}
                   >
-                    <div className="relative h-full w-full overflow-hidden rounded-xl bg-[#eeeee8]">
+                    <div className="relative h-full w-full overflow-hidden rounded-xl bg-[#F0F2F1]">
                       <Image
                         src={item.image}
                         alt={`Student handwritten testimonial ${index + 1}`}
@@ -203,16 +203,14 @@ export default function StudentNotes() {
             ))}
           </div>
 
-          {/* SIDE FADE */}
-          <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-10 bg-gradient-to-r from-[#f8f7f2] to-transparent sm:w-24" />
-          <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-10 bg-gradient-to-l from-[#f8f7f2] to-transparent sm:w-24" />
+          <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-10 bg-gradient-to-r from-[#F5F7F6] to-transparent sm:w-24" />
+          <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-10 bg-gradient-to-l from-[#F5F7F6] to-transparent sm:w-24" />
         </div>
       </section>
 
-      {/* FULL-SCREEN IMAGE VIEW */}
       {selectedIndex !== null && (
         <div
-          className="fixed inset-0 z-[100] flex items-center justify-center bg-[#10251c]/95 p-4 backdrop-blur-md sm:p-8"
+          className="fixed inset-0 z-[100] flex items-center justify-center bg-[#172126]/95 p-4 backdrop-blur-md sm:p-8"
           onClick={closeLightbox}
           role="dialog"
           aria-modal="true"
@@ -221,7 +219,7 @@ export default function StudentNotes() {
           <button
             type="button"
             onClick={closeLightbox}
-            className="absolute right-4 top-4 z-30 flex h-11 w-11 items-center justify-center rounded-full border border-white/20 bg-white/10 text-white transition-all hover:rotate-90 hover:bg-[#f07836] sm:right-5 sm:top-5 sm:h-12 sm:w-12"
+            className="absolute right-4 top-4 z-30 flex h-11 w-11 items-center justify-center rounded-full border border-white/20 bg-white/10 text-white transition-all hover:rotate-90 hover:bg-[#F4D35E] hover:text-[#263238] sm:right-5 sm:top-5 sm:h-12 sm:w-12"
             aria-label="Close image"
           >
             <X size={24} />
@@ -233,7 +231,7 @@ export default function StudentNotes() {
               event.stopPropagation();
               showPrevious();
             }}
-            className="absolute left-3 top-1/2 z-30 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/10 text-white transition-colors hover:bg-[#f07836] sm:left-8 sm:h-14 sm:w-14"
+            className="absolute left-3 top-1/2 z-30 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/10 text-white transition-colors hover:bg-[#F4D35E] hover:text-[#263238] sm:left-8 sm:h-14 sm:w-14"
             aria-label="Previous image"
           >
             <ChevronLeft size={28} />
@@ -261,7 +259,7 @@ export default function StudentNotes() {
               event.stopPropagation();
               showNext();
             }}
-            className="absolute right-3 top-1/2 z-30 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/10 text-white transition-colors hover:bg-[#f07836] sm:right-8 sm:h-14 sm:w-14"
+            className="absolute right-3 top-1/2 z-30 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/10 text-white transition-colors hover:bg-[#F4D35E] hover:text-[#263238] sm:right-8 sm:h-14 sm:w-14"
             aria-label="Next image"
           >
             <ChevronRight size={28} />

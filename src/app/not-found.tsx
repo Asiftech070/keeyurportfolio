@@ -7,7 +7,7 @@ export default function NotFound() {
     <main className="relative flex min-h-screen items-center justify-center overflow-hidden bg-[#f8f7f2] px-6 py-20 text-[#193d2e]">
 
       {/* Background decoration */}
-      <div className="pointer-events-none absolute -right-32 -top-32 h-96 w-96 rounded-full bg-[#f07836]/10 blur-3xl" />
+      <div className="pointer-events-none absolute -right-32 -top-32 h-96 w-96 rounded-full bg-[#F4C95D]/10 blur-3xl" />
       <div className="pointer-events-none absolute -bottom-32 -left-32 h-96 w-96 rounded-full bg-[#08734d]/10 blur-3xl" />
 
       <div className="relative z-10 mx-auto w-full max-w-3xl text-center">
@@ -27,15 +27,15 @@ export default function NotFound() {
 
         {/* 404 */}
         <div className="relative">
-          <p className="mb-3 text-sm font-bold uppercase tracking-[0.35em] text-[#f07836]">
+          <p className="mb-3 text-sm font-bold uppercase tracking-[0.35em] text-[#F4C95D]">
             Lost your way?
           </p>
 
           <h1 className="text-[clamp(110px,25vw,230px)] font-black leading-[0.85] tracking-[-0.09em] text-[#193d2e]">
-            404<span className="text-[#f07836]">.</span>
+            404<span className="text-[#F4C95D]">.</span>
           </h1>
 
-          <div className="mx-auto mt-8 h-1 w-20 rounded-full bg-[#f07836]" />
+          <div className="mx-auto mt-8 h-1 w-20 rounded-full bg-[#F4C95D]" />
         </div>
 
         {/* Message */}
@@ -61,7 +61,7 @@ export default function NotFound() {
 
           <Link
             href="/#lessons"
-            className="group inline-flex items-center gap-2 rounded-full border border-[#193d2e]/20 px-8 py-4 text-sm font-semibold transition-all duration-300 hover:-translate-y-1 hover:border-[#f07836] hover:text-[#f07836]"
+            className="group inline-flex items-center gap-2 rounded-full border border-[#193d2e]/20 px-8 py-4 text-sm font-semibold transition-all duration-300 hover:-translate-y-1 hover:border-[#F4C95D] hover:text-[#F4C95D]"
           >
             Explore free lessons
             <ArrowUpRight

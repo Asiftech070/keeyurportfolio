@@ -1,21 +1,24 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import Image from "next/image";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { Menu, X, ArrowUpRight } from "lucide-react";
 import MagneticButton from "../effects/MagneticButton";
 
 export const navLinks = [
-  { label: "About", href: "#about" },
-  { label: "Journey", href: "#journey" },
-  { label: "Shakti Academy", href: "#academy" },
-  { label: "What I teach", href: "#teaching" },
-  { label: "Free lessons", href: "#lessons" },
-  { label: "Students say", href: "#testimonials" },
-  { label: "Giving back", href: "#giving-back" },
+  { label: "Students says", href: "/#testimonials" },
+  { label: "About", href: "/#about" },
+  { label: "Journey", href: "/#journey" },
+  { label: "Shakti Academy", href: "/#academy" },
+  { label: "What I teach", href: "/#teaching" },
+  { label: "Free lessons", href: "/#lessons" },
+  { label: "Giving back", href: "/#giving-back" },
 ];
 
 export default function Navbar() {
+  const pathname = usePathname();
+
   const [scrolled, setScrolled] = useState(false);
   const [progress, setProgress] = useState(0);
   const [menuOpen, setMenuOpen] = useState(false);
@@ -23,7 +26,6 @@ export default function Navbar() {
 
   const closeMenu = useCallback(() => setMenuOpen(false), []);
 
-  // Scroll progress
   useEffect(() => {
     let ticking = false;
 
@@ -35,31 +37,40 @@ export default function Navbar() {
       setScrolled(scrollTop > 25);
 
       setProgress(
-        maxScroll > 0 ? Math.min(100, (scrollTop / maxScroll) * 100) : 0,
+        maxScroll > 0
+          ? Math.min(100, (scrollTop / maxScroll) * 100)
+          : 0
       );
+
+      if (pathname !== "/") {
+        setActive("");
+        ticking = false;
+        return;
+      }
 
       if (scrollTop < 100) {
         setActive("");
       } else {
         const activationPoint = window.innerHeight * 0.35;
-
         let currentSection = "";
 
         navLinks.forEach(({ href }) => {
-          const section = document.querySelector(href);
+          const sectionId = href.split("#")[1];
+          const section = document.getElementById(sectionId);
 
           if (!section) return;
 
           const rect = section.getBoundingClientRect();
 
-          if (rect.top <= activationPoint && rect.bottom > activationPoint) {
+          if (
+            rect.top <= activationPoint &&
+            rect.bottom > activationPoint
+          ) {
             currentSection = href;
           }
         });
 
-        if (currentSection) {
-          setActive(currentSection);
-        }
+        if (currentSection) setActive(currentSection);
       }
 
       ticking = false;
@@ -81,32 +92,37 @@ export default function Navbar() {
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);
     };
-  }, []);
+  }, [pathname]);
 
-  // Active section observer
   useEffect(() => {
+    if (pathname !== "/") {
+      setActive("");
+      return;
+    }
+
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
-            setActive(`#${entry.target.id}`);
+            setActive(`/#${entry.target.id}`);
           }
         });
       },
       {
         rootMargin: "-30% 0px -60% 0px",
-      },
+      }
     );
 
     navLinks.forEach(({ href }) => {
-      const section = document.querySelector(href);
+      const sectionId = href.split("#")[1];
+      const section = document.getElementById(sectionId);
+
       if (section) observer.observe(section);
     });
 
     return () => observer.disconnect();
-  }, []);
+  }, [pathname]);
 
-  // Mobile menu handling
   useEffect(() => {
     if (!menuOpen) return;
 
@@ -118,7 +134,7 @@ export default function Navbar() {
     };
 
     const onResize = () => {
-      if (window.innerWidth >= 1280) closeMenu();
+      if (window.innerWidth >= 1024) closeMenu();
     };
 
     window.addEventListener("keydown", onKeyDown);
@@ -137,106 +153,127 @@ export default function Navbar() {
       <div
         onClick={closeMenu}
         aria-hidden="true"
-        className={`fixed inset-0 z-[90] bg-[#20213b]/30 backdrop-blur-sm transition-opacity duration-300 xl:hidden ${
-          menuOpen ? "opacity-100" : "pointer-events-none opacity-0"
+        className={`fixed inset-0 z-[90] bg-[#172126]/55 backdrop-blur-sm transition-opacity duration-300 lg:hidden ${
+          menuOpen
+            ? "opacity-100"
+            : "pointer-events-none opacity-0"
         }`}
       />
 
       {/* Navbar */}
       <header
-        className={`fixed inset-x-0 top-0 z-[100] px-3 transition-all duration-500 sm:px-5 lg:px-8 ${
+        className={`fixed inset-x-0 top-0 z-[100] px-3 transition-all duration-500 sm:px-5 lg:px-5 xl:px-8 ${
           scrolled ? "pt-2" : "pt-3 sm:pt-4"
         }`}
       >
         <div
           className={`relative mx-auto transition-all duration-500 ${
-            scrolled ? "max-w-[1320px]" : "max-w-[1480px]"
+            scrolled ? "max-w-[1340px]" : "max-w-[1480px]"
           }`}
         >
           <div
-            className={`relative grid grid-cols-[1fr_auto] items-center rounded-full border px-3 transition-all duration-500 sm:px-5 lg:px-6 xl:grid-cols-[minmax(220px,1fr)_auto_minmax(150px,1fr)] xl:gap-4 ${
+            className={`relative grid grid-cols-[minmax(0,1fr)_auto] items-center overflow-hidden rounded-full border px-3 transition-all duration-500 sm:px-5 lg:grid-cols-[auto_minmax(0,1fr)_auto] lg:gap-3 lg:px-5 xl:gap-5 xl:px-6 ${
               scrolled
-                ? "h-[58px] border-[#e9e8ed] bg-[#f8f9fc]/95 shadow-[0_8px_30px_rgba(30,35,55,0.08)] backdrop-blur-2xl"
-                : "h-[68px] border-[#e9e8ed] bg-[#f8f9fc]/90 shadow-[0_4px_20px_rgba(30,35,55,0.04)] backdrop-blur-xl"
+                ? "h-[65px] border-[#68777C]/35 bg-[#263238]/80 shadow-[0_12px_40px_rgba(20,29,33,0.16)] backdrop-blur-2xl"
+                : "h-[70px] border-[#68777C]/30 bg-[#263238]/72 shadow-[0_8px_35px_rgba(20,29,33,0.12)] backdrop-blur-2xl"
             }`}
           >
-            <a
+            {/* Glass highlight */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 bg-gradient-to-r from-white/[0.035] via-transparent to-[#F4D35E]/[0.045]"
+            />
+
+            {/* Brand */}
+            <Link
               href="/"
               onClick={closeMenu}
-              className="group flex min-w-0 items-center gap-3 justify-self-start"
+              className="group relative flex min-w-0 items-center justify-self-start lg:col-start-1"
             >
-              <span className="grid h-10 w-10 shrink-0 place-items-center overflow-hidden rounded-[13px] bg-[#f2ffed] shadow-sm transition-transform duration-500 group-hover:-rotate-6 group-hover:scale-105 sm:h-11 sm:w-11">
-                <Image
-                  src="/assets/shakti-academy-emblem.png"
-                  alt="Shakti Academy emblem"
-                  width={44}
-                  height={44}
-                  priority
-                  className="h-full w-full object-contain p-1"
-                />
-              </span>
-
-              <span className="flex flex-col gap-[5px]">
-                <span className="whitespace-nowrap font-serif text-[19px] font-bold leading-none tracking-[-0.5px] text-[#20213b] sm:text-[21px]">
-                  <span className="text-[#f07836]">K</span>eeyur{" "}
-                  <span className="text-[#f07836]">K</span>hatri
+              <span className="flex flex-col gap-[5px] text-center">
+                <span className="whitespace-nowrap font-serif text-[21px] font-bold leading-none tracking-[-0.7px] sm:text-[23px]">
+                  <span className="text-[#F4D35E] transition-colors duration-300 group-hover:text-[#FFE995]">
+                    Keeyur
+                  </span>{" "}
+                  <span className="text-white transition-colors duration-300 group-hover:text-[#F4D35E]">
+                    Khatri
+                  </span>
                 </span>
 
-                <span className="whitespace-nowrap text-[5px] font-semibold uppercase tracking-[0.10em] text-[#77798a] sm:text-[9px]">
+                <span className="whitespace-nowrap text-[7px] font-semibold uppercase tracking-[0.1em] text-[#B5C0C1] sm:text-[9px]">
                   EDUCATOR · FOUNDER · SHAKTI ACADEMY
                 </span>
               </span>
-            </a>
+            </Link>
 
-            {/* Desktop navigation */}
+            {/* Desktop navigation - lg and above */}
             <nav
               aria-label="Main navigation"
-              className="hidden items-center justify-center xl:flex"
+              className="relative hidden min-w-0 items-center justify-center lg:flex lg:col-start-2"
             >
-              <div className="flex items-center gap-1 rounded-full bg-[#edeef3] p-[5px]">
+              <div className="flex min-w-0 items-center gap-0.5 rounded-full border border-white/[0.09] bg-[#172126]/35 px-1 py-[5px] shadow-inner shadow-black/10 xl:gap-1 xl:px-[7px]">
                 {navLinks.map((link) => {
                   const isActive = active === link.href;
 
                   return (
-                    <a
+                    <Link
                       key={link.href}
                       href={link.href}
                       aria-current={isActive ? "location" : undefined}
-                      className={`whitespace-nowrap rounded-full px-3 py-[11px] text-[12px] font-medium leading-none transition-all duration-300 2xl:px-[15px] ${
+                      className={`group relative overflow-hidden whitespace-nowrap rounded-full px-2 py-[11px] text-[10px] font-semibold leading-none transition-all duration-300 xl:px-2.5 xl:text-[11px] 2xl:px-3 2xl:text-[12px] ${
                         isActive
-                          ? "bg-white text-[#ed702f] shadow-sm"
-                          : "text-[#55576b] hover:bg-white/80 hover:text-[#ed702f]"
+                          ? "bg-gradient-to-b from-[#FFE995] via-[#F4D35E] to-[#EBC348] text-[#263238] shadow-[0_3px_14px_rgba(244,211,94,0.22)]"
+                          : "text-[#D2DADB] hover:bg-white/[0.09] hover:text-[#F4D35E]"
                       }`}
                     >
-                      {link.label}
-                    </a>
+                      {isActive && (
+                        <span
+                          aria-hidden="true"
+                          className="absolute inset-0 rounded-full bg-gradient-to-b from-white/25 to-transparent"
+                        />
+                      )}
+
+                      <span className="relative z-10 flex items-center px-0.5">
+                        {link.label}
+
+                        {isActive && (
+                          <span className="ml-[4px] h-[5px] w-[5px] shrink-0 rounded-full bg-[#263238]" />
+                        )}
+                      </span>
+
+                      {!isActive && (
+                        <span className="absolute bottom-[5px] left-1/2 h-[2px] w-0 -translate-x-1/2 rounded-full bg-[#F4D35E] transition-all duration-300 group-hover:w-4/5" />
+                      )}
+                    </Link>
                   );
                 })}
               </div>
             </nav>
 
-            {/* Desktop magnetic CTA */}
-            <div className="hidden justify-self-end xl:block">
+            {/* Let's talk CTA - lg and above */}
+            <div className="relative hidden justify-self-end lg:block lg:col-start-3">
               <MagneticButton
                 href="/contact"
-                className="group inline-flex items-center gap-3 rounded-full bg-[#f07836] py-[6px] pl-5 pr-[6px] text-[12px] font-bold leading-none text-white shadow-[0_5px_16px_rgba(240,120,54,0.24)] transition-colors duration-300 hover:bg-[#e96d2e] hover:shadow-[0_9px_24px_rgba(240,120,54,0.36)]"
+                className="group inline-flex items-center gap-1.5 rounded-full border border-[#F4D35E]/70 bg-[#F4D35E] py-[6px] pl-3 pr-[5px] text-[11px] font-bold leading-none text-[#263238] shadow-[0_5px_18px_rgba(244,211,94,0.16)] transition-all duration-300 hover:border-[#FFE995] hover:bg-[#FFE995] hover:shadow-[0_8px_25px_rgba(244,211,94,0.25)] xl:gap-2 xl:pl-4 xl:pr-[6px] xl:text-[12px]"
               >
                 <span>Let&apos;s talk</span>
 
-                <span className="grid h-[34px] w-[34px] shrink-0 place-items-center rounded-full bg-white text-[#f07836] transition-transform duration-300 group-hover:rotate-45">
+                <span className="grid h-[32px] w-[32px] shrink-0 place-items-center rounded-full bg-[#263238] text-[#F4D35E] transition-all duration-300 group-hover:rotate-45 group-hover:bg-[#34434A] xl:h-[35px] xl:w-[35px]">
                   <ArrowUpRight size={18} strokeWidth={2.2} />
                 </span>
               </MagneticButton>
             </div>
 
-            {/* Mobile menu toggle */}
+            {/* Menu icon - below lg only */}
             <button
               type="button"
               onClick={() => setMenuOpen((value) => !value)}
-              aria-label={menuOpen ? "Close navigation" : "Open navigation"}
+              aria-label={
+                menuOpen ? "Close navigation" : "Open navigation"
+              }
               aria-expanded={menuOpen}
               aria-controls="mobile-menu"
-              className="grid h-10 w-10 shrink-0 place-items-center justify-self-end rounded-full bg-[#f07836]/10 text-[#ed702f] transition-all duration-300 hover:bg-[#f07836] hover:text-white active:scale-95 xl:hidden"
+              className="relative grid h-10 w-10 shrink-0 place-items-center justify-self-end rounded-full border border-white/15 bg-white/[0.07] text-[#F4D35E] transition-all duration-300 hover:border-[#F4D35E] hover:bg-[#F4D35E] hover:text-[#263238] active:scale-95 lg:hidden"
             >
               {menuOpen ? <X size={20} /> : <Menu size={20} />}
             </button>
@@ -244,65 +281,97 @@ export default function Navbar() {
             {/* Scroll progress */}
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute -bottom-[1.5px] left-5 right-5 h-[2px] overflow-hidden rounded-full"
+              className="pointer-events-none absolute bottom-0 left-6 right-6 h-[2px] overflow-hidden rounded-full bg-white/[0.08]"
             >
               <span
-                className="block h-full rounded-full bg-gradient-to-r from-[#f07836] to-[#65a36a] transition-[width] duration-150"
+                className="block h-full rounded-full bg-gradient-to-r from-[#EAC54B] via-[#F4D35E] to-[#FFE99C] transition-[width] duration-150"
                 style={{ width: `${progress}%` }}
               />
             </div>
           </div>
 
-          {/* Mobile navigation */}
+          {/* Mobile navigation - below lg only */}
           <div
             id="mobile-menu"
-            className={`absolute inset-x-0 top-full mt-2 origin-top overflow-y-auto rounded-2xl border border-[#e9e8ed] bg-[#f8f9fc]/[0.98] shadow-[0_18px_45px_rgba(30,35,55,0.14)] backdrop-blur-2xl transition-all duration-300 xl:hidden ${
+            className={`absolute inset-x-0 top-full mt-3 origin-top overflow-y-auto rounded-[24px] border border-[#46545A] bg-[#263238]/[0.98] shadow-[0_22px_60px_rgba(15,24,28,0.35)] backdrop-blur-2xl transition-all duration-300 lg:hidden ${
               menuOpen
                 ? "visible translate-y-0 scale-100 opacity-100"
                 : "invisible -translate-y-2 scale-[0.98] opacity-0"
             }`}
-            style={{ maxHeight: "calc(100dvh - 100px)" }}
+            style={{ maxHeight: "calc(100dvh - 105px)" }}
           >
             <nav
               className="flex flex-col p-3 sm:p-4"
               aria-label="Mobile navigation"
             >
+              <div className="mb-3 flex items-center justify-between px-3 pt-2">
+                <div className="flex flex-col gap-1">
+                  <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#F4D35E]">
+                    Navigation
+                  </span>
+                  <span className="text-[11px] text-[#AEBABB]">
+                    Explore the website
+                  </span>
+                </div>
+
+                <span className="h-[1px] w-12 bg-gradient-to-r from-[#F4D35E] to-transparent" />
+              </div>
+
               <div className="grid gap-1 sm:grid-cols-2 sm:gap-2">
                 {navLinks.map((link, index) => {
                   const isActive = active === link.href;
 
                   return (
-                    <a
+                    <Link
                       key={link.href}
                       href={link.href}
                       onClick={closeMenu}
                       aria-current={isActive ? "location" : undefined}
-                      className={`flex items-center justify-between rounded-xl px-4 py-3.5 transition-colors duration-200 ${
+                      className={`group flex items-center justify-between rounded-xl border px-4 py-3.5 transition-all duration-300 ${
                         isActive
-                          ? "bg-[#f07836]/10 text-[#ed702f]"
-                          : "text-[#34354b] hover:bg-black/[0.03] hover:text-[#ed702f]"
+                          ? "border-[#F4D35E]/35 bg-gradient-to-r from-[#F4D35E]/20 to-[#F4D35E]/[0.06] text-[#FFE58A] shadow-[inset_3px_0_0_#F4D35E]"
+                          : "border-transparent text-[#E0E6E5] hover:border-white/[0.08] hover:bg-white/[0.06] hover:text-[#F4D35E]"
                       }`}
                     >
                       <span className="text-[14px] font-semibold">
                         {link.label}
                       </span>
 
-                      <span className="text-[11px] tracking-widest text-[#a4a1a0]">
+                      <span
+                        className={`text-[10px] font-bold tracking-widest transition-colors duration-300 ${
+                          isActive
+                            ? "text-[#F4D35E]"
+                            : "text-[#829094] group-hover:text-[#F4D35E]"
+                        }`}
+                      >
                         {String(index + 1).padStart(2, "0")}
                       </span>
-                    </a>
+                    </Link>
                   );
                 })}
               </div>
 
-              <a
+              <Link
                 href="/contact"
                 onClick={closeMenu}
-                className="mt-3 flex items-center justify-center gap-2 rounded-full bg-[#f07836] px-6 py-4 text-[15px] font-bold text-white shadow-lg shadow-[#f07836]/25 transition-all hover:bg-[#e96d2e] active:scale-[0.98]"
+                className="group mt-4 flex items-center justify-between rounded-full border border-[#F4D35E]/60 bg-[#F4D35E] py-2 pl-6 pr-2 text-[14px] font-bold text-[#263238] transition-all duration-300 hover:bg-[#FFE995] active:scale-[0.98]"
               >
-                Let&apos;s talk
-                <ArrowUpRight size={18} />
-              </a>
+                <span>Let&apos;s talk</span>
+
+                <span className="grid h-10 w-10 place-items-center rounded-full bg-[#263238] text-[#F4D35E] transition-transform duration-300 group-hover:rotate-45">
+                  <ArrowUpRight size={19} />
+                </span>
+              </Link>
+
+              <div className="mt-4 flex items-center justify-center gap-2 border-t border-white/[0.08] pt-4">
+                <span className="text-[10px] font-semibold tracking-wide text-[#F4D35E]">
+                  KEEYUR KHATRI
+                </span>
+                <span className="h-[3px] w-[3px] rounded-full bg-[#78858A]" />
+                <span className="text-[10px] tracking-wide text-[#AEBABB]">
+                  SHAKTI ACADEMY
+                </span>
+              </div>
             </nav>
           </div>
         </div>

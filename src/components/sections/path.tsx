@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useEffect, useRef, useState } from "react";
@@ -19,7 +18,7 @@ const experiences = [
     title: "Shakti Academy, Bhayandar West",
     // role: "Founder",
     description:
-      "Started in 2012 with Diploma and Degree Engineering students and exclusive batches for autonomous colleges. In 2026 we opened School, Science and Commerce sections too, so a student can now stay with us from Class 7 to their engineering degree.",
+      "Started in 2012 with Diploma and Degree Engineering students and exclusive batches for autonomous colleges. In 2026 we opened School, Science and Commerce sections too, so a student can now stay with us from class 5 to their engineering degree.",
     featured: true,
   },
   {
@@ -54,15 +53,17 @@ export default function Path() {
 
   const [linePosition, setLinePosition] = useState({
     top: 0,
+    left: 0,
     height: 0,
   });
 
   const [lineProgress, setLineProgress] = useState(0);
+
   const [visibleItems, setVisibleItems] = useState<boolean[]>(
     experiences.map(() => false),
   );
 
-  // SCROLL-BASED TIMELINE LINE ANIMATION
+  // TIMELINE LINE POSITION AND SCROLL ANIMATION
   useEffect(() => {
     const timeline = timelineRef.current;
     if (!timeline) return;
@@ -84,16 +85,24 @@ export default function Path() {
         const firstRect = markers[0].getBoundingClientRect();
         const lastRect = markers[markers.length - 1].getBoundingClientRect();
 
-        const start = firstRect.top - timelineRect.top + firstRect.height / 2;
-        const end = lastRect.top - timelineRect.top + lastRect.height / 2;
+        // Measure the actual centre of the first and last marker columns.
+        // This keeps the line aligned with the circles at every breakpoint.
+        const start =
+          firstRect.top - timelineRect.top + firstRect.height / 2;
 
-        const height = end - start;
+        const end =
+          lastRect.top - timelineRect.top + lastRect.height / 2;
+
+        const left =
+          firstRect.left - timelineRect.left + firstRect.width / 2;
 
         setLinePosition({
           top: start,
-          height,
+          left,
+          height: Math.max(0, end - start),
         });
 
+        // Scroll-based line progress
         const triggerPoint = window.innerHeight * 0.68;
 
         const startScreen = firstRect.top + firstRect.height / 2;
@@ -121,10 +130,20 @@ export default function Path() {
 
     window.addEventListener("resize", updateTimeline);
 
+    // Recalculate if card dimensions or timeline layout change.
+    const resizeObserver = new ResizeObserver(updateTimeline);
+
+    resizeObserver.observe(timeline);
+
+    markerRefs.current.forEach((marker) => {
+      if (marker) resizeObserver.observe(marker);
+    });
+
     return () => {
       cancelAnimationFrame(animationFrame);
       window.removeEventListener("scroll", updateTimeline);
       window.removeEventListener("resize", updateTimeline);
+      resizeObserver.disconnect();
     };
   }, []);
 
@@ -166,38 +185,38 @@ export default function Path() {
   return (
     <section
       id="journey"
-      className="relative isolate overflow-hidden bg-[#eaf4ec] px-5 py-20 sm:px-8 sm:py-24 lg:px-12 lg:py-28"
+      className="relative isolate overflow-hidden bg-[#F5F7F6] px-5 pb-10 sm:px-8 sm:pb-14 lg:px-12 lg:pb-16"
     >
-      {/* Background decoration */}
-      <div className="pointer-events-none absolute -left-40 top-10 -z-10 h-[420px] w-[420px] rounded-full bg-[#16805a]/[0.06] blur-[110px]" />
+      {/* BACKGROUND DECORATION */}
+      <div className="pointer-events-none absolute -left-40 top-10 -z-10 h-[420px] w-[420px] rounded-full bg-[#F4D35E]/[0.10] blur-[110px]" />
 
-      <div className="pointer-events-none absolute -right-40 bottom-0 -z-10 h-[400px] w-[400px] rounded-full bg-[#f07836]/[0.05] blur-[110px]" />
+      <div className="pointer-events-none absolute -right-40 bottom-0 -z-10 h-[400px] w-[400px] rounded-full bg-[#263238]/[0.06] blur-[110px]" />
 
       <div className="mx-auto grid max-w-[1250px] gap-14 lg:grid-cols-[0.85fr_1.15fr] lg:gap-20">
         {/* LEFT CONTENT */}
         <div className="lg:sticky lg:top-28 lg:h-fit">
           <div className="mb-6 flex items-center gap-2">
-            <span className="h-[2px] w-3 bg-[#f07836]" />
+            <span className="h-[2px] w-3 bg-[#F4D35E]" />
 
-            <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#08734d]">
+            <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#A47C17]">
               The path so far
             </p>
           </div>
 
-          <h2 className="max-w-[500px] text-[clamp(2.7rem,5vw,4.5rem)] font-semibold leading-[0.98] text-[#193d2e]">
+          <h2 className="max-w-[500px] text-[clamp(2.7rem,5vw,4.5rem)] font-semibold leading-[0.98] text-[#263238]">
             Years in class.
             <br />
             Lessons for life.
           </h2>
 
-          <p className="mt-6 max-w-[440px] text-[13px] leading-[1.9] text-[#53675b] sm:text-[14px]">
+          <p className="mt-6 max-w-[440px] text-[13px] leading-[1.9] text-[#78858A] sm:text-[14px]">
             I&apos;ve taught in coaching classes, an engineering college and my
             own academy. Each one taught me something I still use.
           </p>
 
-          {/* Highlight note */}
-          <div className="mt-8 max-w-[440px] border-l-2 border-[#f07836] bg-white/85 px-5 py-5 shadow-[0_8px_30px_rgba(25,61,46,0.035)] sm:px-6">
-            <p className="text-[11px] leading-[1.9] text-[#52665a] sm:text-[12px]">
+          {/* HIGHLIGHT NOTE */}
+          <div className="mt-8 max-w-[440px] border-l-2 border-[#F4D35E] bg-white px-5 py-5 shadow-[0_8px_30px_rgba(38,50,56,0.05)] sm:px-6">
+            <p className="text-[11px] leading-[1.9] text-[#647278] sm:text-[12px]">
               Shakti Academy has been running continuously since 2012 — as
               founder, my own time there has gone mostly into building and
               training the team, not teaching every batch myself. Alongside
@@ -206,18 +225,18 @@ export default function Path() {
             </p>
           </div>
 
-          {/* Bottom detail */}
+          {/* BOTTOM DETAIL */}
           <div className="mt-8 hidden items-center gap-3 lg:flex">
-            <div className="grid h-10 w-10 place-items-center rounded-full border border-[#cbded0] bg-white/70 text-[#16805a]">
+            <div className="grid h-10 w-10 place-items-center rounded-full border border-[#E4D9B5] bg-white text-[#A47C17]">
               <GraduationCap size={19} />
             </div>
 
             <div>
-              <p className="text-[10px] font-bold text-[#193d2e]">
+              <p className="text-[10px] font-bold text-[#263238]">
                 A journey built through teaching
               </p>
 
-              <p className="mt-1 text-[9px] text-[#829087]">
+              <p className="mt-1 text-[9px] text-[#929DA1]">
                 Classrooms · Students · Experience
               </p>
             </div>
@@ -226,22 +245,25 @@ export default function Path() {
 
         {/* RIGHT TIMELINE */}
         <div ref={timelineRef} className="relative">
-          {/* Background timeline line */}
+          {/* BACKGROUND TIMELINE LINE */}
           <div
-            className="pointer-events-none absolute left-[77.5px] w-px bg-[#cbded0] sm:left-[100.5px]"
+            className="pointer-events-none absolute z-0 w-px bg-[#D9DFDE]"
             style={{
+              left: `${linePosition.left}px`,
               top: `${linePosition.top}px`,
               height: `${linePosition.height}px`,
+              transform: "translateX(-50%)",
             }}
           />
 
-          {/* Animated green timeline line */}
+          {/* ANIMATED YELLOW TIMELINE LINE */}
           <div
-            className="pointer-events-none absolute left-[77px] z-[1] w-[2px] origin-top bg-gradient-to-b from-[#08a66a] via-[#16805a] to-[#55b98a] sm:left-[100px]"
+            className="pointer-events-none absolute z-[1] w-[2px] origin-top bg-gradient-to-b from-[#FFE995] via-[#F4D35E] to-[#C49A27]"
             style={{
+              left: `${linePosition.left}px`,
               top: `${linePosition.top}px`,
               height: `${linePosition.height}px`,
-              transform: `scaleY(${lineProgress})`,
+              transform: `translateX(-50%) scaleY(${lineProgress})`,
               transition: "transform 80ms linear",
             }}
           />
@@ -250,12 +272,14 @@ export default function Path() {
             {experiences.map((experience, index) => {
               const isVisible = visibleItems[index];
 
-              const circleProgress = lineProgress * (experiences.length - 1);
+              const circleProgress =
+                lineProgress * (experiences.length - 1);
 
               const isReached = circleProgress >= index;
 
               const isApproaching =
-                circleProgress >= index - 0.25 && circleProgress < index;
+                circleProgress >= index - 0.25 &&
+                circleProgress < index;
 
               return (
                 <div
@@ -268,7 +292,7 @@ export default function Path() {
                 >
                   {/* DATE */}
                   <div
-                    className={`pt-2 text-center text-[8px] text-black transition-all duration-700 md:text-right sm:text-[10px] ${
+                    className={`pt-2 text-center text-[8px] text-[#78858A] transition-all duration-700 sm:text-[10px] md:text-right ${
                       isVisible
                         ? "translate-x-0 opacity-100"
                         : "-translate-x-3 opacity-0"
@@ -287,24 +311,24 @@ export default function Path() {
                     <div
                       className={`relative grid h-[17px] w-[17px] place-items-center rounded-full border-2 transition-all duration-500 ${
                         isReached
-                          ? "scale-110 border-[#08a66a] bg-[#08a66a] shadow-[0_0_0_5px_rgba(8,166,106,0.12)]"
+                          ? "scale-110 border-[#C49A27] bg-[#F4D35E] shadow-[0_0_0_5px_rgba(244,211,94,0.20)]"
                           : isApproaching
-                            ? "scale-110 border-[#08a66a] bg-white"
-                            : "scale-100 border-[#b9d1c0] bg-[#eaf4ec]"
+                            ? "scale-110 border-[#C49A27] bg-white"
+                            : "scale-100 border-[#C7D0D0] bg-[#F5F7F6]"
                       }`}
                     >
                       <span
                         className={`h-[7px] w-[7px] rounded-full transition-all duration-500 ${
                           isReached
-                            ? "scale-100 bg-white"
-                            : "scale-75 bg-[#b9d1c0]"
+                            ? "scale-100 bg-[#263238]"
+                            : "scale-75 bg-[#C7D0D0]"
                         }`}
                       />
                     </div>
 
-                    {/* Circle glow */}
+                    {/* CIRCLE GLOW */}
                     <span
-                      className={`absolute left-1/2 top-[14px] -z-10 h-8 w-8 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#08a66a]/20 blur-md transition-opacity duration-500 ${
+                      className={`absolute left-1/2 top-[14px] -z-10 h-8 w-8 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#F4D35E]/30 blur-md transition-opacity duration-500 ${
                         isReached ? "opacity-100" : "opacity-0"
                       }`}
                     />
@@ -312,10 +336,10 @@ export default function Path() {
 
                   {/* EXPERIENCE CARD */}
                   <article
-                    className={`group relative overflow-hidden rounded-2xl border px-2 py-4 md:p-4 transition-all duration-500 sm:p-6 ${
+                    className={`group relative overflow-hidden rounded-2xl border px-2 py-4 transition-all duration-500 sm:p-6 md:p-4 ${
                       experience.featured
-                        ? "border-[#16805a]/40 bg-gradient-to-br from-[#193d2e] via-[#174b36] to-[#08734d] shadow-[0_15px_45px_rgba(8,115,77,0.20)] hover:shadow-[0_20px_55px_rgba(8,115,77,0.28)]"
-                        : "border-[#dce8dd] bg-[#fffefa] shadow-[0_5px_20px_rgba(25,61,46,0.025)] hover:border-[#b8d5c0] hover:shadow-[0_10px_30px_rgba(25,61,46,0.07)]"
+                        ? "border-[#F4D35E]/40 bg-gradient-to-br from-[#263238] via-[#34434A] to-[#263238] shadow-[0_15px_45px_rgba(38,50,56,0.18)] hover:shadow-[0_20px_55px_rgba(38,50,56,0.25)]"
+                        : "border-[#E3E8E7] bg-white shadow-[0_5px_20px_rgba(38,50,56,0.025)] hover:border-[#E4D9B5] hover:shadow-[0_10px_30px_rgba(38,50,56,0.07)]"
                     } ${
                       isVisible
                         ? "translate-y-0 opacity-100"
@@ -325,67 +349,69 @@ export default function Path() {
                       transitionDelay: `${index * 80}ms`,
                     }}
                   >
-                    {/* Hover accent */}
+                    {/* HOVER ACCENT */}
                     <div
-                      className={`absolute inset-y-0 left-0 w-[3px] origin-bottom bg-[#f07836] transition-transform duration-700 ease-out ${
+                      className={`absolute inset-y-0 left-0 w-[3px] origin-bottom bg-[#F4D35E] transition-transform duration-700 ease-out ${
                         isReached ? "scale-y-100" : "scale-y-0"
                       }`}
                     />
 
-                    {/* Featured decorative glow */}
+                    {/* FEATURED DECORATIVE GLOW */}
                     {experience.featured && (
-                      <div className="pointer-events-none absolute -right-12 -top-16 h-40 w-40 rounded-full bg-[#f07836]/10 blur-3xl" />
+                      <div className="pointer-events-none absolute -right-12 -top-16 h-40 w-40 rounded-full bg-[#F4D35E]/10 blur-3xl" />
                     )}
 
-                    {/* Card heading */}
+                    {/* CARD HEADING */}
                     <div className="relative flex flex-wrap items-center gap-2">
                       <h3
                         className={`text-[15px] font-semibold sm:text-[17px] ${
                           experience.featured
                             ? "text-white"
-                            : "text-[#193d2e]"
+                            : "text-[#263238]"
                         }`}
                       >
                         {experience.title}
                       </h3>
 
                       {experience.featured && (
-                        <span className="inline-flex items-center rounded-full border border-[#f07836]/40 bg-[#f07836] px-3 py-1 text-[8px] font-extrabold uppercase tracking-[0.14em] text-white shadow-sm">
+                        <span className="inline-flex items-center rounded-full border border-[#F4D35E]/50 bg-[#F4D35E] px-3 py-1 text-[8px] font-extrabold uppercase tracking-[0.14em] text-[#263238] shadow-sm">
                           <Sparkles size={10} className="mr-1" />
                           Founder
                         </span>
                       )}
                     </div>
 
-                    {/* Role */}
-                    <p
-                      className={`relative mt-2 text-[10px] font-bold tracking-wide sm:text-[11px] ${
-                        experience.featured
-                          ? "text-[#a8e2c4]"
-                          : "text-[#08734d]"
-                      }`}
-                    >
-                      {experience.role}
-                    </p>
+                    {/* ROLE */}
+                    {experience.role && (
+                      <p
+                        className={`relative mt-2 text-[10px] font-bold tracking-wide sm:text-[11px] ${
+                          experience.featured
+                            ? "text-[#F4D35E]"
+                            : "text-[#A47C17]"
+                        }`}
+                      >
+                        {experience.role}
+                      </p>
+                    )}
 
-                    {/* Description */}
+                    {/* DESCRIPTION */}
                     <p
                       className={`relative mt-3 text-[11px] leading-[1.6] sm:text-[12px] sm:leading-[1.9] ${
                         experience.featured
                           ? "text-white/75"
-                          : "text-[#68786d]"
+                          : "text-[#78858A]"
                       }`}
                     >
                       {experience.description}
                     </p>
 
-                    {/* Card bottom detail */}
+                    {/* CARD BOTTOM DETAIL */}
                     <div className="relative mt-4 flex items-center justify-between">
                       <span
                         className={`text-[8px] font-medium uppercase tracking-[0.13em] ${
                           experience.featured
-                            ? "text-[#a8e2c4]"
-                            : "text-[#a0aca2]"
+                            ? "text-white/50"
+                            : "text-[#A0AAAD]"
                         }`}
                       >
                         {experience.featured
@@ -397,8 +423,8 @@ export default function Path() {
                         size={14}
                         className={`transition-all duration-300 group-hover:-translate-y-1 group-hover:translate-x-1 ${
                           experience.featured
-                            ? "text-[#f5a16f]"
-                            : "text-[#a2b2a5] group-hover:text-[#f07836]"
+                            ? "text-[#F4D35E]"
+                            : "text-[#A0AAAD] group-hover:text-[#A47C17]"
                         }`}
                       />
                     </div>
@@ -408,11 +434,11 @@ export default function Path() {
             })}
           </div>
 
-          {/* Timeline ending */}
+          {/* TIMELINE ENDING */}
           <div className="ml-[87px] mt-7 flex items-center gap-2 sm:ml-[112px]">
-            <Sparkles size={13} className="text-[#f07836]" />
+            <Sparkles size={13} className="text-[#C49A27]" />
 
-            <span className="text-[9px] font-semibold uppercase tracking-[0.16em] text-[#718779]">
+            <span className="text-[9px] font-semibold uppercase tracking-[0.16em] text-[#78858A]">
               And the journey continues
             </span>
           </div>
